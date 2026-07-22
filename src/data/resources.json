@@ -1,0 +1,162 @@
+{
+  "supportPrograms": [
+    {
+      "id": "SP-001",
+      "name": "세종 청년 창업 도약 지원사업",
+      "provider": "세종창업진흥원",
+      "region": ["세종"],
+      "industries": ["전체"],
+      "stages": ["예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생"],
+      "benefit": "사업화 자금 최대 1,500만원 및 전문가 멘토링",
+      "deadline": "2026-08-18",
+      "url": "https://example.com/programs/SP-001",
+      "description": "세종 지역 청년의 초기 아이디어 검증과 시장 진입을 지원하는 가상 사업입니다."
+    },
+    {
+      "id": "SP-002",
+      "name": "대학생 기술창업 실증 프로젝트",
+      "provider": "세종테크노파크",
+      "region": ["세종"],
+      "industries": ["AI·소프트웨어", "로봇·모빌리티", "전자·IoT"],
+      "stages": ["아이디어", "예비창업"],
+      "applicantTypes": ["대학생"],
+      "benefit": "시제품 제작비 800만원 및 테스트베드 제공",
+      "deadline": "2026-08-25",
+      "url": "https://example.com/programs/SP-002",
+      "description": "대학생이 보유한 기술 아이디어를 시제품으로 구현하고 실증할 수 있도록 지원합니다."
+    },
+    {
+      "id": "SP-003",
+      "name": "세종 AI 서비스 사업화 패키지",
+      "provider": "세종창조경제혁신센터",
+      "region": ["세종"],
+      "industries": ["AI·소프트웨어", "콘텐츠·교육"],
+      "stages": ["예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "클라우드 크레딧, 데이터 컨설팅, 사업화 코칭",
+      "deadline": "2026-09-03",
+      "url": "https://example.com/programs/SP-003",
+      "description": "AI 기반 서비스의 데이터 활용과 수익모델 검증을 지원하는 가상 패키지입니다."
+    },
+    {
+      "id": "SP-004",
+      "name": "로컬문제 해결형 소셜벤처 지원",
+      "provider": "세종사회적경제지원센터",
+      "region": ["세종"],
+      "industries": ["소셜벤처", "환경·에너지", "생활서비스"],
+      "stages": ["아이디어", "예비창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "문제정의 워크숍 및 사업화 자금 1,000만원",
+      "deadline": "2026-08-30",
+      "url": "https://example.com/programs/SP-004",
+      "description": "세종 지역의 생활·환경·돌봄 문제를 해결하는 창업 아이디어를 발굴합니다."
+    },
+    {
+      "id": "SP-005",
+      "name": "스마트시티 데이터 활용 창업 공모전",
+      "provider": "세종스마트시티지원단",
+      "region": ["세종", "전국"],
+      "industries": ["AI·소프트웨어", "로봇·모빌리티", "전자·IoT", "생활서비스"],
+      "stages": ["아이디어", "예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "상금 2,000만원, 공공데이터 및 실증 연계",
+      "deadline": "2026-09-15",
+      "url": "https://example.com/programs/SP-005",
+      "description": "도시 데이터를 활용해 교통·안전·환경 문제를 해결하는 서비스를 지원합니다."
+    },
+    {
+      "id": "SP-006",
+      "name": "청년 제조창업 메이커 지원사업",
+      "provider": "세종메이커스페이스",
+      "region": ["세종"],
+      "industries": ["로봇·모빌리티", "전자·IoT", "제조·하드웨어"],
+      "stages": ["예비창업", "초기창업"],
+      "applicantTypes": ["청년"],
+      "benefit": "3D프린팅·가공 장비, 재료비 500만원, 제조 멘토링",
+      "deadline": "2026-08-22",
+      "url": "https://example.com/programs/SP-006",
+      "description": "하드웨어 기반 제품의 설계·제작·검증을 지원하는 가상 프로그램입니다."
+    },
+    {
+      "id": "SP-007",
+      "name": "청년 콘텐츠 창업 인큐베이팅",
+      "provider": "세종콘텐츠기업지원센터",
+      "region": ["세종"],
+      "industries": ["콘텐츠·교육", "AI·소프트웨어"],
+      "stages": ["아이디어", "예비창업"],
+      "applicantTypes": ["청년", "대학생"],
+      "benefit": "콘텐츠 제작비 700만원 및 유통 채널 연계",
+      "deadline": "2026-09-08",
+      "url": "https://example.com/programs/SP-007",
+      "description": "교육·문화·디지털 콘텐츠 아이디어의 프로토타입 제작과 시장 검증을 돕습니다."
+    },
+    {
+      "id": "SP-008",
+      "name": "여성 예비창업자 성장 트랙",
+      "provider": "세종여성새로일하기센터",
+      "region": ["세종"],
+      "industries": ["전체"],
+      "stages": ["예비창업"],
+      "applicantTypes": ["여성"],
+      "benefit": "창업교육, 1:1 컨설팅 및 초기 사업비 600만원",
+      "deadline": "2026-08-28",
+      "url": "https://example.com/programs/SP-008",
+      "description": "세종 지역 여성 예비창업자를 위한 가상 성장 지원 프로그램입니다."
+    }
+  ],
+  "startupSpaces": [
+    {
+      "id": "SS-001",
+      "name": "세종청년창업센터 3층 입주공간",
+      "provider": "세종창업진흥원",
+      "region": ["세종"],
+      "industries": ["전체"],
+      "stages": ["예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생"],
+      "benefit": "4인실, 회의실, 우편함, 공용 OA",
+      "deadline": "상시 모집",
+      "url": "https://example.com/spaces/SS-001",
+      "description": "세종 청년 창업팀을 위한 가상 보육공간입니다."
+    },
+    {
+      "id": "SS-002",
+      "name": "세종 메이커랩 프로토타입 존",
+      "provider": "세종메이커스페이스",
+      "region": ["세종"],
+      "industries": ["로봇·모빌리티", "전자·IoT", "제조·하드웨어"],
+      "stages": ["아이디어", "예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "3D프린터, 레이저커터, 전자제작실 예약 이용",
+      "deadline": "상시 신청",
+      "url": "https://example.com/spaces/SS-002",
+      "description": "시제품 제작을 위한 장비와 기술지원을 제공하는 가상 공간입니다."
+    },
+    {
+      "id": "SS-003",
+      "name": "세종 AI·데이터 오픈랩",
+      "provider": "세종테크노파크",
+      "region": ["세종"],
+      "industries": ["AI·소프트웨어", "전자·IoT"],
+      "stages": ["예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "GPU 개발환경, 데이터 컨설팅, 데모데이 연계",
+      "deadline": "분기별 모집",
+      "url": "https://example.com/spaces/SS-003",
+      "description": "AI·데이터 기반 창업팀의 개발과 실증을 지원하는 가상 오픈랩입니다."
+    },
+    {
+      "id": "SS-004",
+      "name": "세종 콘텐츠 코워킹 스튜디오",
+      "provider": "세종콘텐츠기업지원센터",
+      "region": ["세종"],
+      "industries": ["콘텐츠·교육"],
+      "stages": ["아이디어", "예비창업", "초기창업"],
+      "applicantTypes": ["청년", "대학생", "일반"],
+      "benefit": "공유좌석, 촬영실, 편집실, 콘텐츠 멘토링",
+      "deadline": "상시 신청",
+      "url": "https://example.com/spaces/SS-004",
+      "description": "교육·미디어·콘텐츠 창업자를 위한 가상 제작 공간입니다."
+    }
+  ]
+}
