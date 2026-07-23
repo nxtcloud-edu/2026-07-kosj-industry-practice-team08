@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import resourceData from './data/resources.json';
 
+// 진단·계획서 로직은 src/logic/으로 분리했습니다 (담당: 김영진).
+// 판정 기준은 src/logic/criteria.js에 별도 파일로 정리되어 있습니다.
+import { createDiagnosis } from './logic/createDiagnosis.js';
+import { createPlan } from './logic/createPlan.js';
+
 const SESSION_KEY = 'sejong-startup-mvp-state-v1';
 
 const initialProfile = {
@@ -806,89 +811,6 @@ function PlanField({ number, title, value, onChange }) {
   );
 }
 
-function createDiagnosis(profile) {
-  const hasMarketSignal = profile.ideaSummary.length >= 80 || /(시장|수요|고객|불편|문제|비용)/.test(profile.ideaSummary + profile.customerProblem);
-  const hasTarget = profile.targetCustomer.trim().length >= 12;
-  const hasProblem = profile.customerProblem.trim().length >= 25;
-  const hasSolution = profile.solution.trim().length >= 35;
-  const hasCompetition = profile.competitors.trim().length >= 15;
-  const hasRevenue = profile.revenueModel.trim().length >= 15;
-
-  return [
-    {
-      id: 'market',
-      title: '시장 문제 근거',
-      status: hasMarketSignal && hasProblem ? 'met' : hasMarketSignal ? 'unclear' : 'unmet',
-      statusLabel: hasMarketSignal && hasProblem ? '충족' : hasMarketSignal ? '불명확' : '미충족',
-      finding: hasMarketSignal && hasProblem
-        ? '고객이 겪는 문제와 현재 불편이 입력되어 있어 시장 문제를 검증할 출발점이 확보되었습니다.'
-        : hasMarketSignal
-          ? '시장 또는 고객 문제에 대한 단서는 있으나, 발생 빈도·비용·대체 행동이 구체적이지 않습니다.'
-          : '현재 입력만으로는 고객이 반드시 해결해야 할 문제인지 판단하기 어렵습니다.',
-      evidence: hasProblem ? `고객 문제 서술 ${profile.customerProblem.length}자 입력` : '고객 문제 항목의 구체적 서술 부족',
-      risk: !hasProblem ? '이 항목이 검증되지 않으면 실제 수요보다 솔루션 개발이 먼저 진행될 수 있습니다.' : '',
-    },
-    {
-      id: 'target',
-      title: '타깃 고객 명확성',
-      status: hasTarget ? 'met' : 'unclear',
-      statusLabel: hasTarget ? '충족' : '불명확',
-      finding: hasTarget
-        ? `핵심 고객이 “${profile.targetCustomer}”로 설정되어 초기 인터뷰 대상을 정의할 수 있습니다.`
-        : '고객 범위가 넓거나 짧게 표현되어, 첫 번째 검증 대상의 우선순위가 명확하지 않습니다.',
-      evidence: hasTarget ? '지역·연령·역할 중 하나 이상의 고객 속성이 포함된 서술 확인' : '핵심 고객 서술이 12자 미만',
-      risk: !hasTarget ? '고객군이 넓으면 기능 우선순위와 마케팅 메시지가 동시에 흔들릴 수 있습니다.' : '',
-    },
-    {
-      id: 'solution',
-      title: '문제–해결 연결성',
-      status: hasSolution ? 'met' : profile.solution.trim() ? 'unclear' : 'unmet',
-      statusLabel: hasSolution ? '충족' : profile.solution.trim() ? '불명확' : '미충족',
-      finding: hasSolution
-        ? '핵심 기능과 사용 흐름이 문제 해결 방식으로 연결되어 있습니다.'
-        : profile.solution.trim()
-          ? '해결 방법이 제시되었지만 고객이 얻는 변화와 기존 방식 대비 개선점이 더 필요합니다.'
-          : '해결 방법이 입력되지 않아 아이디어의 작동 방식을 판정할 수 없습니다.',
-      evidence: profile.solution.trim() ? `해결 방법 ${profile.solution.length}자 입력` : '해결 방법 항목 미입력',
-      risk: !hasSolution ? '기능 목록만 개발하면 고객 문제 해결 여부를 측정하기 어려울 수 있습니다.' : '',
-    },
-    {
-      id: 'competition',
-      title: '경쟁·대체재 식별',
-      status: hasCompetition ? 'met' : 'unmet',
-      statusLabel: hasCompetition ? '충족' : '미충족',
-      finding: hasCompetition
-        ? `현재 경쟁 또는 대안으로 “${profile.competitors}”가 입력되어 비교 기준을 만들 수 있습니다.`
-        : '경쟁 서비스뿐 아니라 고객이 현재 사용하는 수기 방식·무료 대안도 확인되지 않았습니다.',
-      evidence: hasCompetition ? '경쟁 서비스 또는 대체 행동 입력 확인' : '경쟁·대안 항목의 정보 부족',
-      risk: !hasCompetition ? '대체재를 모르면 차별점이 기능 나열에 머물고, 사용 전환 장벽을 놓칠 수 있습니다.' : '',
-    },
-    {
-      id: 'revenue',
-      title: '수익모델 구체성',
-      status: hasRevenue ? 'met' : profile.revenueModel.trim() ? 'unclear' : 'unmet',
-      statusLabel: hasRevenue ? '충족' : profile.revenueModel.trim() ? '불명확' : '미충족',
-      finding: hasRevenue
-        ? `“${profile.revenueModel}”을 중심으로 지불 주체와 계약 단위를 검증할 수 있습니다.`
-        : profile.revenueModel.trim()
-          ? '수익 방식의 방향은 있으나 누가 얼마를 어떤 주기로 지불하는지가 불명확합니다.'
-          : '수익모델이 입력되지 않아 지속가능한 운영 구조를 판단하기 어렵습니다.',
-      evidence: hasRevenue ? '지불 방식 또는 계약 형태에 대한 서술 확인' : '수익모델 구체성 부족',
-      risk: !hasRevenue ? '사용자와 지불자가 다를 경우, 서비스 만족도만으로 구매 전환을 설명하기 어렵습니다.' : '',
-    },
-  ];
-}
-
-function createPlan(profile, diagnosis) {
-  const weakItems = diagnosis.filter((item) => item.status !== 'met').map((item) => item.title).join(', ');
-  return {
-    problem: `${profile.targetCustomer || '목표 고객'}은(는) ${profile.customerProblem || '필요한 창업 정보가 여러 기관에 분산되어 있고, 자신의 조건에 맞는 선택지를 판단하기 어렵다는 문제'}를 겪고 있다. 현재는 정보 검색과 전문가 상담에 많은 시간과 비용이 들며, 추천 결과의 근거가 명확하지 않아 의사결정 부담이 남는다.`,
-    solution: `${profile.ideaTitle || '본 서비스'}는 ${profile.solution || profile.ideaSummary || '사용자 조건과 창업 아이디어를 입력받아 진단, 자원 매칭, 사업계획서 초안을 하나의 흐름으로 제공한다'}. 결과마다 판정 근거와 불확실성을 표시하고, 조건에 맞지 않는 자원은 제외 사유를 함께 제시하여 오추천 가능성을 낮춘다.`,
-    market: `초기 목표 시장은 ${profile.region} 지역의 ${profile.targetCustomer || profile.applicantType + ' 예비창업자'}이다. 1차 검증에서는 10~20명의 잠재 사용자 인터뷰를 통해 정보 탐색 시간, 가장 어려운 준비 단계, 추천 근거에 대한 신뢰 요구를 확인한다. 시장 규모와 경쟁 현황은 공공 통계 및 실제 지원사업 데이터를 활용해 추가 산정해야 한다.`,
-    revenue: `${profile.revenueModel || '초기에는 공공기관 예산 기반의 무상 서비스로 운영하고, 검증 후 지자체·대학·창업지원기관 대상 연간 라이선스와 운영 계약으로 확장한다.'} 장기적으로는 멘토링, 전문가 연계, 기관별 데이터 관리 기능을 부가 서비스로 검토한다.`,
-    validation: `가설 1: 근거가 표시된 진단과 자원 추천은 예비창업자의 준비 시간을 줄인다. 가설 2: 제외 사유를 함께 제공하면 추천 결과에 대한 신뢰도가 높아진다. MVP에서는 사용자 10명 이상을 대상으로 과업 완료 시간, 추천 이해도, 계획서 초안 수정량을 측정한다. 우선 검증이 필요한 항목은 ${weakItems || '시장 문제의 크기와 실제 지불 의사'}이다.`,
-  };
-}
 
 function createMatching(profile, data) {
   const matchGroup = (items) => {
