@@ -338,21 +338,6 @@ function Dashboard({ profile, diagnosis, matching, onStart }) {
         </article>
       </section>
 
-      <section className="notice-row">
-        <div>
-          <Icon name="shield" size={20} />
-          <span><strong>입력 보호</strong> 현재 탭의 세션에만 임시 저장됩니다.</span>
-        </div>
-        <div>
-          <Icon name="sparkles" size={20} />
-          <span><strong>데모 로직</strong> 실제 AI 대신 규칙·템플릿 기반으로 동작합니다.</span>
-        </div>
-        <div>
-          <Icon name="file" size={20} />
-          <span><strong>교체 가능한 데이터</strong> JSON 파일만 수정하면 추천 자원을 바꿀 수 있습니다.</span>
-        </div>
-      </section>
-
       {hasProfile && (
         <section className="session-summary">
           <div>
